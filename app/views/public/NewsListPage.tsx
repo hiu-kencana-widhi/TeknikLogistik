@@ -165,6 +165,8 @@ export default function NewsListPage() {
                         <img 
                           src={news[0].image_path} 
                           alt={news[0].title} 
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       ) : (
@@ -207,7 +209,7 @@ export default function NewsListPage() {
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-full overflow-hidden bg-gradient-to-tr from-forest-green to-sage-green flex items-center justify-center text-white text-[10px] font-bold shadow-sm border border-white shrink-0">
                             {news[0].author?.photo_path ? (
-                              <img src={news[0].author.photo_path} alt={news[0].author.name} className="w-full h-full object-cover" />
+                              <img src={news[0].author.photo_path} alt={news[0].author.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                             ) : (
                               getInitials(news[0].author?.name)
                             )}
@@ -244,7 +246,7 @@ export default function NewsListPage() {
                           {/* Mini Image */}
                           <div className="w-16 h-16 rounded-xl overflow-hidden bg-gray-50 flex-shrink-0 relative">
                             {item.image_path ? (
-                              <img src={item.image_path} alt={item.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                              <img src={item.image_path} alt={item.title} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                             ) : (
                               <div className="w-full h-full bg-gradient-to-tr from-forest-green/10 to-sage-green/10 text-forest-green flex items-center justify-center font-bold text-[10px]">
                                 TL
@@ -340,7 +342,7 @@ export default function NewsListPage() {
                           <div className="flex items-center gap-1.5">
                             <div className="w-6 h-6 rounded-full overflow-hidden bg-gradient-to-tr from-forest-green to-sage-green flex items-center justify-center text-white text-[9px] font-bold shadow-sm border border-white shrink-0">
                               {item.author?.photo_path ? (
-                                <img src={item.author.photo_path} alt={item.author.name} className="w-full h-full object-cover" />
+                                <img src={item.author.photo_path} alt={item.author.name} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                               ) : (
                                 getInitials(item.author?.name)
                               )}

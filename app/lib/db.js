@@ -322,7 +322,7 @@ export async function ensureDbInit() {
     `);
 
     // Seed default system settings if they don't exist
-    const [settingRows] = await pool.query("SELECT COUNT(*) as count FROM system_settings WHERE `key` IN ('about_sejarah', 'about_visimisi', 'about_divisions', 'footer_partners', 'footer_contact', 'footer_socials')");
+    const [settingRows] = await pool.query("SELECT COUNT(*) as count FROM system_settings WHERE `key` IN ('about_sejarah', 'about_visimisi', 'about_divisions', 'footer_partners', 'footer_contact', 'footer_socials', 'site_logo')");
     const settingsCount = settingRows[0]?.count ?? 0;
     
     const defaultStaff = [

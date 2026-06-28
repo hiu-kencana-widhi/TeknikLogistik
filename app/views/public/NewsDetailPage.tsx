@@ -52,61 +52,56 @@ export default function NewsDetailPage() {
   return (
     <div className="bg-cream min-h-screen font-poppins">
       <article className="max-w-7xl mx-auto pt-[60px] px-4 md:px-6">
-        
-        {/* Featured Image */}
-        {news.image_path && (
-          <div className="w-full h-48 sm:h-72 md:h-[400px] relative overflow-hidden rounded-none sm:rounded-b-3xl">
-            <img 
-              src={news.image_path} 
-              alt={news.title} 
-              className="w-full h-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
-          </div>
-        )}
+        <div className="bg-white rounded-3xl shadow-soft overflow-hidden mx-4 sm:mx-0 relative z-10">
+          {news.image_path && (
+            <div className="w-full relative overflow-hidden">
+              <img
+                src={news.image_path}
+                alt={news.title}
+                loading="lazy"
+                decoding="async"
+                className="w-full h-[300px] sm:h-[380px] md:h-[460px] object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent" />
+            </div>
+          )}
 
-        {/* Content Body */}
-        <div className="p-5 sm:p-8 md:p-12 bg-white rounded-3xl shadow-soft mx-4 sm:mx-0 -mt-4 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
+          <div className="px-5 sm:px-8 md:px-12 py-8 md:py-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12">
             
             {/* Main News Content (Left Column) */}
             <div className="lg:col-span-8 space-y-6">
               
               {/* Header Metadata */}
-              <div className="space-y-4">
-                <span className="inline-block bg-mint-green/30 text-forest-green font-bold text-xs uppercase px-3 py-1.5 rounded-lg">
+              <div className="space-y-5">
+                <span className="inline-flex items-center gap-2 rounded-full bg-mint-green/10 text-forest-green text-[11px] font-semibold uppercase tracking-wider px-3.5 py-2">
+                  <i className="bi bi-tag-fill text-sm"></i>
                   {news.category}
                 </span>
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-montserrat font-extrabold text-forest-green leading-tight">
+                <h1 className="text-3xl sm:text-4xl md:text-5xl font-montserrat font-extrabold text-forest-green leading-tight">
                   {news.title}
                 </h1>
-                <div className="flex flex-wrap items-center gap-4 text-xs text-gray-400 border-b border-gray-100 pb-4 font-mono">
-                  <span className="flex items-center gap-1.5">
-                    <svg className="w-4 h-4 text-sage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2-2v12a2 2 0 002 2z" />
-                    </svg>
+                <div className="grid gap-3 sm:flex sm:flex-wrap sm:items-center text-xs sm:text-sm text-gray-500 border-b border-gray-100 pb-4 font-mono">
+                  <span className="inline-flex items-center gap-2">
+                    <i className="bi bi-calendar-event text-mint-green"></i>
                     {new Date(news.published_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}
                   </span>
-                  <span className="flex items-center gap-1.5">
-                    <svg className="w-4 h-4 text-sage-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
-                    Oleh: {news.author?.name || 'Admin'}
+                  <span className="inline-flex items-center gap-2">
+                    <i className="bi bi-person-fill text-mint-green"></i>
+                    {news.author?.name || 'Admin'}
                   </span>
                 </div>
               </div>
 
               {/* Article Contents */}
-              <div className="text-gray-700 sm:text-gray-800 text-sm sm:text-base leading-relaxed space-y-4 whitespace-pre-line font-normal">
+              <div className="text-gray-700 sm:text-gray-800 text-sm sm:text-base leading-relaxed space-y-6 whitespace-pre-line font-normal">
                 {news.content}
               </div>
 
               {/* Back button */}
-              <div className="pt-8 border-t border-gray-100 flex justify-between items-center">
-                <Link to="/news" className="text-sage-green hover:text-forest-green font-bold text-sm flex items-center gap-1">
-                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                  </svg>
+              <div className="pt-8 border-t border-gray-100 flex justify-start">
+                <Link to="/news" className="text-sage-green hover:text-forest-green font-bold text-sm flex items-center gap-2">
+                  <i className="bi bi-arrow-left-short text-base"></i>
                   Kembali ke Daftar Berita
                 </Link>
               </div>
@@ -114,7 +109,7 @@ export default function NewsDetailPage() {
             </div>
 
             {/* Sidebar (Right Column) */}
-            <div className="lg:col-span-4 space-y-6 lg:border-l lg:border-gray-100 lg:pl-8">
+            <div className="lg:col-span-4 space-y-6 lg:border-l lg:border-gray-100 lg:pl-10">
               {/* Author Card */}
               <div className="bg-cream/40 p-5 rounded-2xl space-y-3">
                 <h5 className="font-montserrat font-bold text-xs text-forest-green uppercase tracking-wider">Penulis</h5>
@@ -150,6 +145,7 @@ export default function NewsDetailPage() {
 
           </div>
         </div>
+      </div>
 
       </article>
       {/* Bottom spacing */}

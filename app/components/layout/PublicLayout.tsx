@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router';
 import useAuth from '../../hooks/useAuth';
+import { useSiteSettings } from '../../contexts/SiteSettingsContext';
 import api from '../../api/axios';
 import ThemeToggle from '../common/ThemeToggle';
 
@@ -9,16 +10,17 @@ export default function PublicLayout() {
   const location = useLocation();
   const isHome = location.pathname === '/';
   // Pages that should use transparent navbar (overlay on hero/banner)
-  const isTransparentPage = isHome || 
-    location.pathname === '/news' || 
-    location.pathname.startsWith('/news') ||
-    location.pathname === '/galleries' || 
+  const isTransparentPage = isHome ||
+    location.pathname === '/news' ||
+    location.pathname === '/galleries' ||
     location.pathname === '/portfolio' ||
     location.pathname === '/about';
   
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [showScrollTop, setShowScrollTop] = useState(false);
 
+  const { siteLogo } = useSiteSettings();
   const [footerPartners, setFooterPartners] = useState([]);
   const [footerContact, setFooterContact] = useState({ address: '', email: '' });
   const [footerSocials, setFooterSocials] = useState({ instagram: '', tiktok: '', facebook: '', whatsapp: '' });
@@ -41,22 +43,37 @@ export default function PublicLayout() {
   useEffect(() => {
     if (!isTransparentPage) {
       setScrolled(true);
+      setShowScrollTop(window.scrollY > 480);
       return;
     }
 
-    // Reset scrolled state when navigating between transparent-navbar pages
     setScrolled(false);
+    setShowScrollTop(window.scrollY > 480);
+
+    let latestScrollY = window.scrollY;
+    let ticking = false;
 
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      latestScrollY = window.scrollY;
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          setScrolled(latestScrollY > 50);
+          setShowScrollTop(latestScrollY > 480);
+          ticking = false;
+        });
+      }
     };
 
-    handleScroll();
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [location.pathname]);
+  }, [location.pathname, isTransparentPage]);
 
   const isSolid = !isTransparentPage || scrolled || menuOpen;
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const mainPaddingClass = menuOpen 
     ? (isHome ? 'pt-[400px]' : 'pt-[324px]') 
@@ -70,12 +87,12 @@ export default function PublicLayout() {
           ? 'backdrop-blur-md shadow-md text-dark-text' 
           : 'bg-transparent border-transparent shadow-none text-white'
       }`} style={isSolid ? { backgroundColor: 'var(--theme-surface)', borderColor: 'var(--theme-border)' } : {}}>
-        <div className="h-[60px] px-6 md:px-12 flex items-center justify-between w-full">
+        <div className="h-[60px] px-4 md:px-8 lg:px-12 flex items-center justify-between w-full">
         
         {/* Logo */}
         <Link to="/" className="flex items-center gap-1.5 group">
           <img 
-            src="/image/logo.png" 
+            src={siteLogo || '/image/logo.png'} 
             alt="Teknik Logistik" 
             className="w-8 h-8 object-contain transition-transform duration-300 group-hover:scale-105" 
           />
@@ -357,6 +374,25 @@ export default function PublicLayout() {
             : (menuOpen ? 'pt-[324px] md:pt-[60px]' : 'pt-[60px] md:pt-[60px]')
         }`}
       >
+        <button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Kembali ke atas"
+          className={`fixed bottom-6 right-6 z-[60] flex h-12 w-12 items-center justify-center rounded-full border shadow-lg transition-all duration-300 hover:-translate-y-1 hover:scale-105 ${
+            showScrollTop ? 'pointer-events-auto translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
+          }`}
+          style={{
+            backgroundColor: 'var(--theme-surface-raised)',
+            color: 'var(--theme-accent)',
+            borderColor: 'var(--theme-border-strong)',
+            boxShadow: '0 16px 30px -12px rgba(18, 51, 38, 0.28)'
+          }}
+        >
+          <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 19V5" />
+            <path d="M5 12l7-7 7 7" />
+          </svg>
+        </button>
         {/* Background Glows */}
         <div className="liquid-glow-right"></div>
         <div className="liquid-glow-left"></div>
@@ -374,7 +410,7 @@ export default function PublicLayout() {
           <div className="space-y-5">
             <div className="flex items-center gap-2">
               <img 
-                src="/image/logo.png" 
+                src={siteLogo || '/image/logo.png'} 
                 alt="Teknik Logistik" 
                 className="w-9 h-9 object-contain" 
               />

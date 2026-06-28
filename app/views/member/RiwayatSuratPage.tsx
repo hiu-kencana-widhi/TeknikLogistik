@@ -101,7 +101,7 @@ export default function RiwayatSuratPage() {
         let formattedVal = val;
         if (key.includes('tanggal') && val) {
           try {
-            formattedVal = new Date(val).toLocaleDateString('id-ID', {
+            formattedVal = new Date(String(val)).toLocaleDateString('id-ID', {
               day: 'numeric',
               month: 'long',
               year: 'numeric'

@@ -11,6 +11,7 @@ import type { Route } from "./+types/root";
 import "./app.css";
 import { AuthProvider } from "./contexts/AuthContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { SiteSettingsProvider } from "./contexts/SiteSettingsContext";
 
 const themeInitScript = `
   (function() {
@@ -80,9 +81,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
 export default function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <Outlet />
-      </AuthProvider>
+      <SiteSettingsProvider>
+        <AuthProvider>
+          <Outlet />
+        </AuthProvider>
+      </SiteSettingsProvider>
     </ThemeProvider>
   );
 }

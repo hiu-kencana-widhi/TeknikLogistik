@@ -23,16 +23,23 @@ export default function ReferencePage() {
 
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [uploadData, setUploadData] = useState({
+  type UploadFormData = {
+    title: string;
+    author: string;
+    year: string;
+    type: string;
+  };
+
+  const [uploadData, setUploadData] = useState<UploadFormData>({
     title: '',
     author: '',
     year: new Date().getFullYear().toString(),
     type: 'jurnal',
   });
-  const [selectedFile, setSelectedFile] = useState(null);
-  const [formErrors, setFormErrors] = useState<any>({});
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [uploading, setUploading] = useState(false);
-  const [alertMsg, setAlertMsg] = useState(null);
+  const [alertMsg, setAlertMsg] = useState<{ type: string; text: string } | null>(null);
 
   // Fetch Catalog
   const fetchCatalog = async () => {
@@ -81,7 +88,7 @@ export default function ReferencePage() {
     setFormErrors({});
     setAlertMsg(null);
 
-    const tempErrors = {};
+    const tempErrors: Record<string, string> = {};
     if (!uploadData.title.trim()) tempErrors.title = 'Judul wajib diisi.';
     if (!uploadData.author.trim()) tempErrors.author = 'Penulis wajib diisi.';
     if (!uploadData.year.trim()) tempErrors.year = 'Tahun terbit wajib diisi.';

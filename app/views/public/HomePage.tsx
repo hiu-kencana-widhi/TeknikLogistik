@@ -59,6 +59,7 @@ export default function HomePage() {
   const [news, setNews] = useState([]);
   const [galleryImages, setGalleryImages] = useState([]);
   const [visiMisi, setVisiMisi] = useState(DEFAULT_VISIMISI);
+  const [bannerImage, setBannerImage] = useState('');
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -85,6 +86,9 @@ export default function HomePage() {
         if (settings.about_visimisi) {
           setVisiMisi(settings.about_visimisi);
         }
+        if (settings.page_banners?.home) {
+          setBannerImage(settings.page_banners.home);
+        }
       } catch (error) {
         console.error('Error fetching homepage data:', error);
         setNews([]);
@@ -103,10 +107,17 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-forest-green text-white px-6 overflow-hidden">
         {/* Background Image from User (Base Layer) */}
-        <div 
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0"
-          style={{ backgroundImage: "url('/image/beranda.png')" }}
-        ></div>
+        {bannerImage ? (
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0"
+            style={{ backgroundImage: `url('${bannerImage}')` }}
+          ></div>
+        ) : (
+          <div 
+            className="absolute inset-0 bg-cover bg-center bg-no-repeat pointer-events-none z-0"
+            style={{ backgroundImage: "url('/image/beranda.png')" }}
+          ></div>
+        )}
         
         {/* Darker gradient overlay to enhance image-text contrast and prevent visual clash (slightly lightened for image visibility) */}
         <div className="absolute inset-0 bg-gradient-to-br from-forest-green/85 via-[#0a1f15]/80 to-black/92 pointer-events-none z-0"></div>

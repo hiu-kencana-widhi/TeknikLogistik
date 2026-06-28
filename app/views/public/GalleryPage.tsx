@@ -7,6 +7,7 @@ export default function GalleryPage() {
   const [activeImageIndex, setActiveImageIndex] = useState(null);
   const [loading, setLoading] = useState(true);
   const [bannerImage, setBannerImage] = useState('');
+  const MAX_PREVIEW_IMAGES = 8;
 
   useEffect(() => {
     const fetchGalleries = async () => {
@@ -219,7 +220,9 @@ export default function GalleryPage() {
                   gallery.images.length === 2 ? 'grid-cols-1 sm:grid-cols-2 max-w-5xl mx-auto' :
                   'grid-cols-2 sm:grid-cols-3 md:grid-cols-4 auto-rows-[140px] sm:auto-rows-[180px] md:auto-rows-[200px]'
                 }`}>
-                  {gallery.images.map((img, index) => {
+                  {gallery.images.slice(0, MAX_PREVIEW_IMAGES).map((img, index) => {
+                    const actualIndex = index;
+                    const moreCount = gallery.images.length - MAX_PREVIEW_IMAGES;
                     // Decide spans dynamically based on index for asymmetric mosaic visual interest
                     let gridSpanClass = "";
                     if (gallery.images.length === 1) {
@@ -240,13 +243,15 @@ export default function GalleryPage() {
 
                     return (
                       <div 
-                        key={img.id} 
-                        onClick={() => openLightbox(gallery, index)}
+                        key={img.id || `${gallery.id}-${index}`} 
+                        onClick={() => openLightbox(gallery, actualIndex)}
                         className={`relative rounded-2xl overflow-hidden shadow-soft hover:shadow-xl group cursor-pointer transition-all duration-500 transform ${gridSpanClass}`}
                       >
                         <img 
                           src={img.image_path} 
                           alt={img.caption || 'Foto'} 
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
                         />
                         {/* Elegant Glassy Hover Overlay */}
@@ -324,6 +329,8 @@ export default function GalleryPage() {
               <img 
                 src={selectedGallery.images[activeImageIndex].image_path} 
                 alt={selectedGallery.images[activeImageIndex].caption || 'Foto'} 
+                loading="lazy"
+                decoding="async"
                 className="max-w-full max-h-[70vh] object-contain rounded-2xl shadow-2xl transition-all duration-300 transform select-none"
               />
               

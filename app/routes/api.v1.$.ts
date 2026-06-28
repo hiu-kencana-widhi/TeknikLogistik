@@ -508,7 +508,7 @@ async function GET(request: Request, { params }: any) {
 
   // 20. GET /about -> Public About page settings
   if (route.length === 1 && route[0] === 'about') {
-    const rows = await query("SELECT `key`, `value` FROM system_settings WHERE `key` IN ('about_sejarah', 'about_visimisi', 'about_divisions', 'footer_partners', 'footer_contact', 'footer_socials', 'page_banners')");
+    const rows = await query("SELECT `key`, `value` FROM system_settings WHERE `key` IN ('about_sejarah', 'about_visimisi', 'about_divisions', 'footer_partners', 'footer_contact', 'footer_socials', 'page_banners', 'site_logo')");
     const formatted: any = {};
     for (const r of rows) {
       try {
@@ -1251,7 +1251,7 @@ async function PUT(request: Request, { params }: any) {
     if (!authCheck.authorized) return err('Unauthorized', {}, 401);
 
     const body = await request.json();
-    const { about_sejarah, about_visimisi, about_divisions, footer_partners, footer_contact, footer_socials, page_banners } = body;
+    const { about_sejarah, about_visimisi, about_divisions, footer_partners, footer_contact, footer_socials, page_banners, site_logo } = body;
 
     if (about_sejarah) {
       await query("INSERT INTO system_settings (`key`, `value`) VALUES ('about_sejarah', ?) ON DUPLICATE KEY UPDATE `value` = ?, updated_at = NOW()", [
@@ -1287,6 +1287,12 @@ async function PUT(request: Request, { params }: any) {
       await query("INSERT INTO system_settings (`key`, `value`) VALUES ('footer_socials', ?) ON DUPLICATE KEY UPDATE `value` = ?, updated_at = NOW()", [
         JSON.stringify(footer_socials),
         JSON.stringify(footer_socials)
+      ]);
+    }
+    if (site_logo !== undefined) {
+      await query("INSERT INTO system_settings (`key`, `value`) VALUES ('site_logo', ?) ON DUPLICATE KEY UPDATE `value` = ?, updated_at = NOW()", [
+        site_logo,
+        site_logo
       ]);
     }
     if (page_banners) {

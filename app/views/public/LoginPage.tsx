@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router';
 import useAuth from '../../hooks/useAuth';
+import { useSiteSettings } from '../../contexts/SiteSettingsContext';
 import api from '../../api/axios';
 import { playSuccessSound } from '../../utils/sound';
 
 export default function LoginPage() {
   const { dispatch } = useAuth();
+  const { siteLogo } = useSiteSettings();
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -100,7 +102,7 @@ export default function LoginPage() {
         <div className="text-center mb-8">
           <div className="flex justify-center mb-4">
             <img 
-              src="/image/logo.png" 
+              src={siteLogo || '/image/logo.png'} 
               alt="Teknik Logistik Logo" 
               className="w-20 h-20 object-contain transition-transform duration-300 hover:rotate-12" 
             />

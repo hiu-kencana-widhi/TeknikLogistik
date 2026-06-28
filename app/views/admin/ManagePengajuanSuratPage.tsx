@@ -181,7 +181,7 @@ export default function ManagePengajuanSuratPage() {
       let displayVal = val ? val.toString() : '';
       if (key.toLowerCase().includes('tanggal') && val) {
         try {
-          const d = new Date(val);
+          const d = new Date(String(val));
           if (!isNaN(d.getTime())) {
             displayVal = d.toLocaleDateString('id-ID', {
               day: 'numeric',
@@ -293,7 +293,7 @@ export default function ManagePengajuanSuratPage() {
                       </label>
                       <textarea
                         required
-                        rows="4"
+                        rows={4}
                         value={rejectReason}
                         onChange={(e) => setRejectReason(e.target.value)}
                         placeholder="Contoh: NIM yang dimasukkan tidak sesuai data anggota. Harap ajukan ulang."

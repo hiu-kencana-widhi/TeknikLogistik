@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, Outlet, useNavigate, useLocation } from 'react-router';
 import useAuth from '../../hooks/useAuth';
+import { useSiteSettings } from '../../contexts/SiteSettingsContext';
 import { playSuccessSound } from '../../utils/sound';
 import ThemeToggle from '../common/ThemeToggle';
 
 export default function DashboardLayout() {
   const { user, logout } = useAuth();
+  const { siteLogo } = useSiteSettings();
   const navigate = useNavigate();
   const location = useLocation();
   
@@ -133,7 +135,7 @@ export default function DashboardLayout() {
         {isAnggota ? (
           <div className="jy-brand-header p-4 mb-3 flex items-center border-b border-slate-800 border-opacity-30 shrink-0">
             <img 
-              src="/image/logo.png" 
+              src={siteLogo || '/image/logo.png'} 
               alt="Logo" 
               className="me-2" 
               style={{ height: '35px', width: 'auto', objectFit: 'contain' }} 
@@ -145,7 +147,7 @@ export default function DashboardLayout() {
         ) : (
           <div className="jy-brand-header p-4 mb-3 flex items-center border-b border-slate-800 border-opacity-30 shrink-0">
             <img 
-              src="/image/logo.png" 
+              src={siteLogo || '/image/logo.png'} 
               alt="Logo" 
               className="me-2" 
               style={{ height: '35px', width: 'auto', objectFit: 'contain' }} 
@@ -204,7 +206,7 @@ export default function DashboardLayout() {
         }`}
       >
         {/* Top Navbar */}
-        <div className="jy-top-bar flex justify-between items-center py-3 px-6 sticky top-0 z-30">
+        <div className="jy-top-bar flex justify-between items-center py-3 px-4 md:px-6 sticky top-0 z-30">
           <div className="flex items-center">
             <button 
               onClick={toggleSidebar} 
@@ -272,7 +274,7 @@ export default function DashboardLayout() {
         </div>
 
         {/* Page Content */}
-        <main className="flex-grow flex flex-col p-6 md:p-8 w-full overflow-y-auto relative">
+        <main className="flex-grow flex flex-col p-4 sm:p-6 lg:p-8 w-full overflow-y-auto relative">
           {/* Background Glows */}
           <div className="liquid-glow-right"></div>
           <div className="liquid-glow-left"></div>
